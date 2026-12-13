@@ -12,6 +12,10 @@ import { ExcavatorRig } from './models/ExcavatorRig';
 import { KamazRig } from './models/KamazRig';
 import { SandParticles } from './fx/SandParticles';
 import { disposeMaterials } from './materials';
+import { AssembleIntro, ASSEMBLE_GROUP } from './fx/AssembleIntro';
+
+// сборку показываем только при заходе на самый верх страницы
+const INTRO = typeof window !== 'undefined' && window.scrollY < 40 && !location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function Scene({ mobile, active = true }: { mobile: boolean; active?: boolean }) {
   // Общие материалы/текстуры живут всё время работы страницы; при полном
@@ -31,9 +35,12 @@ export function Scene({ mobile, active = true }: { mobile: boolean; active?: boo
     >
       <Suspense fallback={null}>
         <SiteEnvironment mobile={mobile} />
-        <ExcavatorRig />
-        <KamazRig />
+        <group name={ASSEMBLE_GROUP}>
+          <ExcavatorRig />
+          <KamazRig />
+        </group>
         <SandParticles />
+        <AssembleIntro enabled={INTRO && !DEBUG} count={mobile ? 14000 : 32000} />
         <Preload all />
       </Suspense>
       <CameraRig />

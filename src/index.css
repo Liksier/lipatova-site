@@ -3,13 +3,15 @@
 @theme {
   --font-display: "Oswald Variable", "Arial Narrow", sans-serif;
   --font-sans: "Inter Variable", system-ui, sans-serif;
-  --color-graphite-950: #0e0f11;
-  --color-graphite-900: #141518;
-  --color-graphite-800: #1c1e22;
-  --color-graphite-700: #26292e;
-  --color-graphite-600: #34383f;
-  --color-graphite-400: #7d838c;
-  --color-graphite-300: #a7acb3;
+  /* премиальная «чёрная» гамма: глубокий тёплый чёрный, без чистого белого */
+  --color-white: #f1ede4;
+  --color-graphite-950: #070708;
+  --color-graphite-900: #0c0c0e;
+  --color-graphite-800: #131316;
+  --color-graphite-700: #1b1b1f;
+  --color-graphite-600: #2a2a2f;
+  --color-graphite-400: #807c74;
+  --color-graphite-300: #aca79d;
   --color-hazard: #ffc20e;
   --color-hazard-deep: #e5a800;
   --color-signal: #ff6a13;
@@ -18,7 +20,7 @@
 @layer base {
   html {
     background: var(--color-graphite-900);
-    color: #ecebe7;
+    color: #e6e1d6;
     -webkit-tap-highlight-color: transparent;
   }
   body {
@@ -86,9 +88,26 @@
   animation: ticker 40s linear infinite;
 }
 
-/* Светлые блоки («бетон») */
+/* Второй тон фона: чуть светлее, с тёплым золотистым отсветом и тонкой сеткой */
 .paper {
-  --paper-fg: #141518;
-  background: #ecebe6;
-  color: var(--paper-fg);
+  background-color: #111113;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 85% 0%, rgba(255, 194, 14, 0.07), transparent 70%),
+    linear-gradient(rgba(241, 237, 228, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 237, 228, 0.025) 1px, transparent 1px);
+  background-size: auto, 64px 64px, 64px 64px;
+}
+
+/* Наложение блоков: тень у «наезжающего» блока и затемнение у уходящего */
+.stack-sec {
+  position: relative;
+  box-shadow: 0 -40px 80px -20px rgba(0, 0, 0, 0.85);
+}
+.stack-shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
 }

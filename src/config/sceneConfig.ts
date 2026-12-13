@@ -270,8 +270,8 @@ export const lighting = {
   sun: { position: [-14, 22, 12] as Vec3, intensity: 3.1, color: '#ffe2b8' },
   hemi: { sky: '#b9c4d0', ground: '#5a4a38', intensity: 0.55 },
   shadowMapSize: { desktop: 2048, mobile: 1024 },
-  background: '#17181b',
-  fog: { color: '#17181b', near: 30, far: 95 },
+  background: '#0c0c0e',
+  fog: { color: '#0c0c0e', near: 30, far: 95 },
   exposure: 1.05,
 };
 

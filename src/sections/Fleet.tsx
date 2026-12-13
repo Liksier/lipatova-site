@@ -3,7 +3,8 @@ import { Container, Icon, SectionHead } from './common';
 
 export function Fleet() {
   return (
-    <section id="fleet" className="scroll-mt-16 bg-graphite-900 py-20 md:py-28">
+    <section data-stack="up" id="fleet" className="stack-sec scroll-mt-16 bg-graphite-900 py-20 md:py-28">
+      <div data-stack-inner>
       <Container>
         <SectionHead index="02" kicker="Техника" title={<>Парк<br /><span className="text-hazard">LiuGong</span> и JCB</>} lead="Работаем с проверенной и надёжной техникой LiuGong. В парке также JCB, тралы, краны и манипулятор." />
         <div className="mt-12 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
@@ -18,6 +19,8 @@ export function Fleet() {
           ))}
         </div>
       </Container>
+      </div>
+      <div className="stack-shade" aria-hidden />
     </section>
   );
 }

@@ -3,7 +3,8 @@ import { Container, SectionHead } from './common';
 
 export function Process() {
   return (
-    <section id="process" className="scroll-mt-16 bg-graphite-900 py-20 md:py-28">
+    <section data-stack="scale" id="process" className="stack-sec scroll-mt-16 bg-graphite-900 py-20 md:py-28">
+      <div data-stack-inner>
       <Container>
         <SectionHead index="04" kicker="Этапы" title={<>Этапы<br />работы</>} lead="Пять простых шагов от звонка до сдачи работ." />
         <ol className="mt-12">
@@ -25,6 +26,8 @@ export function Process() {
           ))}
         </ol>
       </Container>
+      </div>
+      <div className="stack-shade" aria-hidden />
     </section>
   );
 }

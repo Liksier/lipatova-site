@@ -85,7 +85,7 @@ export function Header() {
           </a>
           <a
             href={company.phoneHref}
-            className="bg-hazard px-4 py-2.5 font-display text-sm font-semibold uppercase tracking-wider text-graphite-950 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazard md:px-5"
+            className="bg-hazard px-4 py-2.5 font-display text-sm font-semibold uppercase tracking-wider text-graphite-950 transition-colors hover:bg-[#ffd54a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazard md:px-5"
           >
             Позвонить
           </a>

@@ -208,7 +208,7 @@ export function LeadForm() {
       <button
         type="submit"
         disabled={!agree || status === 'sending'}
-        className="mt-1 bg-hazard px-6 py-4 font-display text-base font-semibold uppercase tracking-wider text-graphite-950 transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hazard"
+        className="mt-1 bg-hazard px-6 py-4 font-display text-base font-semibold uppercase tracking-wider text-graphite-950 transition-colors hover:bg-[#ffd54a] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hazard"
       >
         {status === 'sending' ? 'Отправляем…' : 'Отправить заявку'}
       </button>

@@ -152,9 +152,11 @@ export function SiteEnvironment({ mobile }: { mobile: boolean }) {
 
       <Ground />
       <WorkPad />
-      <SandPile />
       <Backdrop />
 
+      {/* всё внутри этой группы «собирается» из песчинок на старте */}
+      <group name="assemble">
+      <SandPile />
       <Cone position={[k.startX - 4.4, 0, k.z + 2.2]} />
       <Cone position={[k.startX - 4.4, 0, k.z - 2.1]} />
       <Cone position={[-3.2, 0, 6.2]} />
@@ -162,6 +164,7 @@ export function SiteEnvironment({ mobile }: { mobile: boolean }) {
       <Barrier position={[-11.5, 0, 4.5]} rotationY={1.2} />
       <Barrier position={[-3.5, 0, -6.5]} rotationY={0.1} />
       <Barrier position={[3.2, 0, -6.2]} rotationY={-0.15} />
+      </group>
     </>
   );
 }

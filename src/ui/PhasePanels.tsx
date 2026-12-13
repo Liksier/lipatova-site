@@ -94,7 +94,7 @@ export function PhasePanels() {
           <button
             type="button"
             onClick={() => scrollToId('contacts')}
-            className="group flex items-center gap-3 bg-hazard px-6 py-4 font-display text-base font-semibold uppercase tracking-wider text-graphite-950 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hazard"
+            className="group flex items-center gap-3 bg-hazard px-6 py-4 font-display text-base font-semibold uppercase tracking-wider text-graphite-950 transition-colors hover:bg-[#ffd54a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hazard"
           >
             {heroContent.cta}
             <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
@@ -170,7 +170,7 @@ export function PhasePanels() {
             <button
               type="button"
               onClick={() => scrollToId('contacts')}
-              className="bg-hazard px-6 py-4 font-display text-base font-semibold uppercase tracking-wider text-graphite-950 transition-colors hover:bg-white"
+              className="bg-hazard px-6 py-4 font-display text-base font-semibold uppercase tracking-wider text-graphite-950 transition-colors hover:bg-[#ffd54a]"
             >
               Получить расчёт
             </button>

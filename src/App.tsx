@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { scroll } from './config/sceneConfig';
 import { attachScroll } from './animation/timeline';
+import { attachStackedSections } from './animation/stackSections';
 import { resetAnimState } from './animation/animState';
 import { DEBUG } from './lib/debug';
 import { useIsMobile } from './lib/useIsMobile';
@@ -36,6 +37,9 @@ export function App() {
       resetAnimState();
     };
   }, []);
+
+  // наложение блоков «услуги → парк → аренда → этапы»
+  useLayoutEffect(() => attachStackedSections(), []);
 
   // 3D рендерится, только пока первый экран виден
   useEffect(() => {
@@ -75,8 +79,8 @@ export function App() {
         <Services />
         <Fleet />
         <Rent />
-        <CtaBand />
         <Process />
+        <CtaBand />
         <Schedule />
         <Contacts />
         <Legal />
