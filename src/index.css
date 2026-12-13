@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald Variable", "Arial Narrow", sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --color-graphite-950: #0e0f11;
+  --color-graphite-900: #141518;
+  --color-graphite-800: #1c1e22;
+  --color-graphite-700: #26292e;
+  --color-graphite-600: #34383f;
+  --color-graphite-400: #7d838c;
+  --color-graphite-300: #a7acb3;
+  --color-hazard: #ffc20e;
+  --color-hazard-deep: #e5a800;
+  --color-signal: #ff6a13;
+}
+
+@layer base {
+  html {
+    background: var(--color-graphite-900);
+    color: #ecebe7;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: var(--font-sans);
+    overscroll-behavior-y: none;
+  }
+  ::selection {
+    background: var(--color-hazard);
+    color: var(--color-graphite-950);
+  }
+}
+
+@utility hazard-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-hazard) 0 10px,
+    var(--color-graphite-950) 10px 20px
+  );
+}
+
+@utility panel {
+  background: color-mix(in srgb, var(--color-graphite-900) 82%, transparent);
+  backdrop-filter: blur(10px) saturate(1.1);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  border: 1px solid color-mix(in srgb, white 9%, transparent);
+}
+
+@utility corner-cut {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Плавное появление блоков при прокрутке */
+.rv {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+  .ticker-track {
+    animation: none !important;
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  animation: ticker 40s linear infinite;
+}
+
+/* Светлые блоки («бетон») */
+.paper {
+  --paper-fg: #141518;
+  background: #ecebe6;
+  color: var(--paper-fg);
+}
