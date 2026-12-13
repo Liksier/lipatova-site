@@ -1,5 +1,11 @@
 # И.П. Липатова — сайт с интерактивным 3D-первым экраном
 
+## 👉 [Открыть сайт](https://liksier.github.io/lipatova-site/)
+
+**https://liksier.github.io/lipatova-site/** — обновляется автоматически после каждого изменения в ветке `main`.
+
+---
+
 React + Vite + TypeScript · three.js / @react-three/fiber / drei · GSAP ScrollTrigger · Tailwind CSS v4
 
 ```bash
